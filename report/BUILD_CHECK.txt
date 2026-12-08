@@ -3,9 +3,9 @@ headings: 24
 tables: 9
 figures: 8
 references: 10
-body prose words (excludes title block, captions, apparatus): 2804
+body prose words (excludes title block, captions, apparatus): 2782
 heading and caption words: 166
-all paragraph words before References: 2997
+all paragraph words before References: 2975
 years mentioned in body (context for citation check): 16
 reference keys not cited within 90 characters on any occurrence: none
 

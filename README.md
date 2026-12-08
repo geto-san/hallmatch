@@ -1,5 +1,27 @@
 # HallMatch custodian desk
 
+Decision support for allocating released hall bed spaces at Mbarara University of Science and Technology. The assessed report, its evidence register and the demo kit live in [report/](report/HallMatch_Report.docx), [report/EVIDENCE.md](report/EVIDENCE.md) and [demo/talk-kit.md](demo/talk-kit.md). All demonstration records are SYNTHETIC; no real student data is in the repository.
+
+## Getting started
+
+Python 3.14 with a local virtual environment (it holds no tracked files):
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Then run the checks:
+
+```sh
+pytest -q                                  # 39 tests
+ruff check src tests scripts               # lint
+coverage run --branch --source=src/hallmatch -m pytest
+```
+
+The browser smoke check additionally needs Node and a local Chrome/Chromium; it is optional, and `demo/screenshots/` holds recorded screenshots of the same flows. `pandoc` is not used: the Word report is built with `python-docx` (`python scripts/build_report.py`). MariaDB is optional; see the last section.
+
 Start the desk from the project root with `bash scripts/start_custodian.sh`. Open [HallMatch](http://127.0.0.1:8876/) and enter the value of `HALLMATCH_OPERATOR_KEY` from the private .env file. On a fresh installation, set that variable to a random secret in a private .env. Access to the operational records requires the custodian key. Keys are held in browser memory until sign-out or reload. Set HALLMATCH_HALL to gents or ladies for the assigned hall.
 
 1. **Open a new intake** and enter usable rooms, beds per room and unavailable slots.
@@ -29,7 +51,7 @@ The demonstration writes to data/private/demo-portal.sqlite3. For an agreed stag
 
 Open [the local allocation register](http://127.0.0.1:8876/register). Enter the custodian key, then select **Load example**, adjust either hall's capacity, then **Run allocation**. To exercise upload, choose **Download sample CSV** and select the downloaded file. The fixture and its editable capacity defaults live in data/synthetic/. All applicant rows require the SYNTHETIC label and a unique ID starting with SYN-. The sample CSV header specifies the required fields. An optional attachment_hall column (gents, ladies or blank) records administrative affiliation in the audit snapshot. Only an actual bed claim consumes capacity. Use a plus sign for overlapping categories, an empty category for review, and a blank retained bed for a new application.
 
-The concept-note hypothesis, labelled `example-priority-v1`, protects the supplied retained claims, then considers eligible applicants in government, disability and private order. An applicant matching several categories takes the first matching tier. Repeatable ties use the cycle, seed and synthetic ID. Beds within a hall are interchangeable in this example. Bed IDs such as G001-02 mean hall Gents’, room 1, bed 2. Enter unusable slots in **Unavailable bed slots**. A retained bed that conflicts with the inventory requires reconciliation before the run can proceed. Annual release and entitlement are supplied inputs. The competing housing-page hypothesis gives priority for access needs and otherwise uses first come, first served. Both await field confirmation in each hall. The existing simulation tests the concept-note hypothesis. [MUST accommodation guidance](https://www.must.ac.ug/accommodation-and-student-housing/)
+Capacity anchors live in `config/halls.yaml` and are marked STUDENT-SUPPLIED, UNVERIFIED; replace them after fieldwork. The concept-note hypothesis, labelled `example-priority-v1`, protects the supplied retained claims, then considers eligible applicants in government, disability and private order. An applicant matching several categories takes the first matching tier. Repeatable ties use the cycle, seed and synthetic ID. Beds within a hall are interchangeable in this example. Bed IDs such as G001-02 mean hall Gents’, room 1, bed 2. Enter unusable slots in **Unavailable bed slots**. A retained bed that conflicts with the inventory requires reconciliation before the run can proceed. Annual release and entitlement are supplied inputs. The competing housing-page hypothesis gives priority for access needs and otherwise uses first come, first served. Both await field confirmation in each hall. The existing simulation tests the concept-note hypothesis. [MUST accommodation guidance](https://www.must.ac.ug/accommodation-and-student-housing/)
 
 The decision register shows the inputs used and the basis for each outcome. In **Review an offer**, choose a waitlisted applicant from the same hall and enter a reason for an override. For a confirmed forfeiture, the register offers the bed to the first remaining eligible person in queue order. Each change stores the previous and resulting entries. Bookmark the run URL or download its JSON audit. Each new allocation is a separate scenario.
 

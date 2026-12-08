@@ -1,6 +1,5 @@
 # Private or environment-specific files (AGENTS.md R9, R10, R11)
 /report/TITLE_BLOCK.md
-/config/halls.yaml
 /data/private/
 /.env
 /.venv/

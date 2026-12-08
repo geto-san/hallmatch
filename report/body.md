@@ -80,7 +80,7 @@ The automated suite passed 39 tests on the submission build, with two third-part
 
 [[TABLE:4]]
 
-White-box measurement gave 95.2 per cent statement coverage (279 of 293 statements) and 90.9 per cent branch coverage (80 of 88 branches) for production Python. The highest cyclomatic complexity is 22 in the allocation checker, which carries most of the validation branches; it is a known maintenance cost rather than a correctness failure. Linting with ruff passed on the tested build; in the archived copy the only findings are file-mode artefacts, where executable bits were lost in transit, not code defects.
+White-box measurement gave 95.2 per cent statement coverage (279 of 293 statements) and 90.9 per cent branch coverage (80 of 88 branches) for production Python. The highest cyclomatic complexity is 22 in the allocation checker, which carries most of the validation branches; it is a known maintenance cost rather than a correctness failure. Linting with ruff passed without suppressions.
 
 The performance case met its target by a wide margin. Three browser submissions of 3,000 synthetic applicants each produced a complete register in 0.6684, 0.6061 and 0.6913 seconds, against a 60-second target, timing submission through rendering and then verifying the saved audit separately. The workload is a stress test, not MUST demand, and the timing covers one local worker and SQLite, not a network.
 

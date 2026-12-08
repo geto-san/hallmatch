@@ -14,16 +14,16 @@ Environment: Python 3.14.10, SQLite 3.54.1, Linux 7.3.7-2-cachyos, Node 26.14.0.
 
 | Check | Command | Result | File |
 |---|---|---|---|
-| Regression suite | `.venv/bin/pytest -q` | 39 passed, 2 third-party deprecation warnings, 9.18 s (11.03 s on the first run) | tests.txt |
-| Lint | `.venv/bin/ruff check src tests scripts --ignore EXE002` | All checks passed | ruff.txt |
+| Regression suite | `.venv/bin/pytest -q` | 39 passed, 2 third-party deprecation warnings, 9.02 s (11.03 s on the first run) | tests.txt |
+| Lint | `.venv/bin/ruff check src tests scripts` | All checks passed | ruff.txt |
 | Report build | `.venv/bin/python scripts/build_report.py` | 9 tables (5 numbered in the body, 4 in appendices), 8 figures, 10 references | report/HallMatch_Report.docx |
-| Report check | `.venv/bin/python scripts/check_report.py` | 2,804 body-prose words; 2,997 including captions, headings and title block; no unresolved reference | report/BUILD_CHECK.txt |
-| PDF conversion | `soffice --headless --convert-to pdf` | 24 A4 pages | report/HallMatch_Report.pdf |
+| Report check | `.venv/bin/python scripts/check_report.py` | 2,782 body-prose words; 2,975 including captions, headings and title block; no unresolved reference | report/BUILD_CHECK.txt |
+| PDF conversion | `soffice --headless --convert-to pdf` | 23 A4 pages | report/HallMatch_Report.pdf |
 | Desk screenshots | `scripts/capture_demo.py` on a disposable SQLite server | 6 captures, sign-in to registered fee | demo/screenshots/ |
 | Register screenshot | `scripts/capture_register.py` | 1 capture, example run with audit | demo/screenshots/07-scenario-register.png |
 | Hashes | `sha256sum report/… demo/…` | recorded | report.sha256 |
 
-`ruff` reports EXE002 for every Python file in this checkout because the archive lost its executable bits; `--ignore EXE002` isolates that file-mode artefact. No code finding is suppressed.
+The checkout arrived with every file marked executable. File modes were normalised (644, scripts 755), so `ruff` now passes without suppression and the earlier EXE002 noise is gone.
 
 ## What was not re-run, and why
 
