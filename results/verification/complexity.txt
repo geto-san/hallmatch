@@ -1,0 +1,27 @@
+src/hallmatch/store.py
+    F 62:0 change_run - A (3)
+    F 51:0 read_run - A (2)
+    F 33:0 timestamp - A (1)
+    F 37:0 create_run - A (1)
+    C 58:0 StaleRevision - A (1)
+src/hallmatch/web.py
+    F 42:0 make_app - A (5)
+    C 27:0 Change - A (3)
+    M 36:4 Change.check_reason - A (2)
+    C 23:0 Upload - A (1)
+src/hallmatch/engine.py
+    F 159:0 check_allocation - D (22)
+    F 123:0 revise - C (17)
+    F 88:0 allocate - C (11)
+    C 37:0 Scenario - B (9)
+    M 46:4 Scenario.validate_inventory - B (8)
+    F 63:0 inventory - B (6)
+    F 75:0 priority - A (3)
+    F 81:0 order_key - A (1)
+    C 18:0 InputModel - A (1)
+    C 22:0 Stock - A (1)
+    C 28:0 Applicant - A (1)
+src/hallmatch/__main__.py
+    F 9:0 main - A (2)
+src/hallmatch/imports.py
+    F 9:0 parse_csv - C (16)

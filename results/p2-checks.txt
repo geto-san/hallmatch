@@ -1,0 +1,54 @@
+Phase 2 document and rendering checks. Run at project root. Seed inapplicable. Application test cases await implementation.
+
+$ date --iso-8601=seconds
+2026-11-28T13:09:31+03:00
+[exit 0]
+
+$ git rev-parse HEAD
+8f5d282c73ff523611e47b243684e75c079267de
+[exit 0]
+
+$ find src -type f -exec sha256sum {} +
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  src/.gitkeep
+[exit 0]
+
+$ env -u DISPLAY plantuml -tsvg diagrams/allocation-use-cases.puml diagrams/allocation-classes.puml
+[exit 0]
+
+$ python - <<'PYVERIFY'
+from pathlib import Path
+import re
+from xml.etree import ElementTree as ET
+def requirements(path):
+    rows = re.findall(r'^\| ((?:FUNC|PERF|SEC|LEG)\.\d+) \|.*\| (TC-\d+) \|$', Path(path).read_text(), re.M)
+    assert len(rows) == len(set(i for i, t in rows)) == len(set(t for i, t in rows))
+    return rows
+base = requirements('requirements/v0.md')
+assert base and base == requirements('requirements/phase2.md')
+print(len(base), 'baseline IDs and test references match the design trace')
+for name, kind, terms in [('allocation-use-cases','DESCRIPTION',['Run allocation','Override authoriser']), ('allocation-classes','CLASS',['Student','AuditEvent','PolicyVersion'])]:
+    root = ET.parse('diagrams/' + name + '.svg').getroot()
+    labels = ' '.join(root.itertext())
+    assert root.get('data-diagram-type') == kind and all(t in labels for t in terms)
+    print(name, kind, root.get('viewBox'))
+for doc in map(Path,['design/phase2.md','requirements/phase2.md']):
+    for target in re.findall(r'\]\(([^)]+)\)',doc.read_text()):
+        assert (doc.parent / target).is_file(), target
+print('All local design and requirements links resolve')
+PYVERIFY
+15 baseline IDs and test references match the design trace
+allocation-use-cases DESCRIPTION 0 0 739 619
+allocation-classes CLASS 0 0 464 772
+All local design and requirements links resolve
+[exit 0]
+
+$ sha256sum requirements/v0.md requirements/phase2.md diagrams/allocation-* design/*.md
+2211c7759457c68d895f69d875135d0dedae23e5fa3c5537073c326e84fd5035  requirements/v0.md
+a53796ce17fb6bdf1cb6dedfd358107f494786d208029dfd3bd78a3c912b2bc1  requirements/phase2.md
+30a1c88318371a0c7d6a21ec79d1c3a1f2c5dc147c468248fdfe375b03689870  diagrams/allocation-classes.puml
+9b28b8d8737a413e892f82555f9c71060448cdad3216a2b7be2009fbfa392f0a  diagrams/allocation-classes.svg
+4f2dfdfc2464d4877711ec17a058eec3478b188039c59723a25bacaea7aaf1fe  diagrams/allocation-use-cases.puml
+f3cfe4d4d153ee666fca8fcc78ea4e980ed82a1c2e92b22d9280b7430bdffcde  diagrams/allocation-use-cases.svg
+736481aa4a1cd459a0b8023100276ee3304faa7dd0c14769fb50015987b26746  design/allocation-model.md
+e09d782653818b93e77600547a959fe5aa7904cee8b129df467d847d4111bd49  design/phase2.md
+[exit 0]

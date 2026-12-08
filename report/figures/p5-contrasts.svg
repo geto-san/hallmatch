@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="460" viewBox="0 0 1180 460" font-family="Helvetica,Arial,sans-serif">
+<rect width="1180" height="460" fill="#ffffff"/>
+<text x="70.0" y="30" font-size="18" font-weight="600" fill="#1b1b1b">H1: justified-envy rate</text>
+<line x1="70.0" y1="307.0" x2="580.0" y2="307.0" stroke="#e4e4e4"/>
+<text x="60.0" y="311.0" font-size="12" text-anchor="end" fill="#555">-35</text>
+<line x1="70.0" y1="244.0" x2="580.0" y2="244.0" stroke="#e4e4e4"/>
+<text x="60.0" y="248.0" font-size="12" text-anchor="end" fill="#555">-25</text>
+<line x1="70.0" y1="181.0" x2="580.0" y2="181.0" stroke="#e4e4e4"/>
+<text x="60.0" y="185.0" font-size="12" text-anchor="end" fill="#555">-15</text>
+<line x1="70.0" y1="118.0" x2="580.0" y2="118.0" stroke="#e4e4e4"/>
+<text x="60.0" y="122.0" font-size="12" text-anchor="end" fill="#555">-5</text>
+<line x1="70.0" y1="86.5" x2="580.0" y2="86.5" stroke="#333" stroke-width="1.4"/>
+<text x="325.0" y="408" font-size="12" text-anchor="middle" fill="#555">percentage points (HallMatch minus comparator)</text>
+<rect x="162.3" y="86.5" width="121.4" height="219.5" fill="#20466b"/>
+<line x1="223.0" y1="298.2" x2="223.0" y2="313.8" stroke="#222" stroke-width="1.6"/>
+<line x1="217.0" y1="298.2" x2="229.0" y2="298.2" stroke="#222" stroke-width="1.6"/>
+<line x1="217.0" y1="313.8" x2="229.0" y2="313.8" stroke="#222" stroke-width="1.6"/>
+<text x="223.0" y="324.0" font-size="12" text-anchor="middle" fill="#1b1b1b">-34.8</text>
+<text x="223.0" y="436" font-size="0" fill="none">arrival order (B1)</text>
+<rect x="376.5" y="86.5" width="121.4" height="143.9" fill="#c99a2e"/>
+<line x1="437.2" y1="222.1" x2="437.2" y2="238.7" stroke="#222" stroke-width="1.6"/>
+<line x1="431.2" y1="222.1" x2="443.2" y2="222.1" stroke="#222" stroke-width="1.6"/>
+<line x1="431.2" y1="238.7" x2="443.2" y2="238.7" stroke="#222" stroke-width="1.6"/>
+<text x="437.2" y="248.4" font-size="12" text-anchor="middle" fill="#1b1b1b">-22.8</text>
+<text x="437.2" y="436" font-size="0" fill="none">channel queues (B2)</text>
+<rect x="370.0" y="8" width="12" height="10" fill="#20466b"/>
+<text x="388.0" y="17" font-size="11" fill="#333">arrival order (B1) (95% CI)</text>
+<rect x="370.0" y="24" width="12" height="10" fill="#c99a2e"/>
+<text x="388.0" y="33" font-size="11" fill="#333">channel queues (B2) (95% CI)</text>
+<text x="640.0" y="30" font-size="18" font-weight="600" fill="#1b1b1b">H2: government-tier coverage</text>
+<line x1="640.0" y1="307.0" x2="1150.0" y2="307.0" stroke="#e4e4e4"/>
+<text x="630.0" y="311.0" font-size="12" text-anchor="end" fill="#555">6</text>
+<line x1="640.0" y1="244.0" x2="1150.0" y2="244.0" stroke="#e4e4e4"/>
+<text x="630.0" y="248.0" font-size="12" text-anchor="end" fill="#555">19</text>
+<line x1="640.0" y1="181.0" x2="1150.0" y2="181.0" stroke="#e4e4e4"/>
+<text x="630.0" y="185.0" font-size="12" text-anchor="end" fill="#555">33</text>
+<line x1="640.0" y1="118.0" x2="1150.0" y2="118.0" stroke="#e4e4e4"/>
+<text x="630.0" y="122.0" font-size="12" text-anchor="end" fill="#555">46</text>
+<line x1="640.0" y1="332.9" x2="1150.0" y2="332.9" stroke="#333" stroke-width="1.4"/>
+<text x="895.0" y="408" font-size="12" text-anchor="middle" fill="#555">percentage points (HallMatch minus comparator)</text>
+<rect x="732.3" y="109.4" width="121.4" height="223.5" fill="#20466b"/>
+<line x1="793.0" y1="100.6" x2="793.0" y2="118.2" stroke="#222" stroke-width="1.6"/>
+<line x1="787.0" y1="100.6" x2="799.0" y2="100.6" stroke="#222" stroke-width="1.6"/>
+<line x1="787.0" y1="118.2" x2="799.0" y2="118.2" stroke="#222" stroke-width="1.6"/>
+<text x="793.0" y="101.4" font-size="12" text-anchor="middle" fill="#1b1b1b">+48.3</text>
+<text x="793.0" y="436" font-size="0" fill="none">arrival order (B1)</text>
+<rect x="946.5" y="232.5" width="121.4" height="100.4" fill="#c99a2e"/>
+<line x1="1007.2" y1="222.7" x2="1007.2" y2="242.4" stroke="#222" stroke-width="1.6"/>
+<line x1="1001.2" y1="222.7" x2="1013.2" y2="222.7" stroke="#222" stroke-width="1.6"/>
+<line x1="1001.2" y1="242.4" x2="1013.2" y2="242.4" stroke="#222" stroke-width="1.6"/>
+<text x="1007.2" y="224.5" font-size="12" text-anchor="middle" fill="#1b1b1b">+21.7</text>
+<text x="1007.2" y="436" font-size="0" fill="none">channel queues (B2)</text>
+<rect x="940.0" y="8" width="12" height="10" fill="#20466b"/>
+<text x="958.0" y="17" font-size="11" fill="#333">arrival order (B1) (95% CI)</text>
+<rect x="940.0" y="24" width="12" height="10" fill="#c99a2e"/>
+<text x="958.0" y="33" font-size="11" fill="#333">channel queues (B2) (95% CI)</text>
+</svg>

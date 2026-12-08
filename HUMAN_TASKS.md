@@ -1,0 +1,22 @@
+# Human tasks at submission (D12)
+
+| Owner | Action | Due | Status |
+|---|---|---|---|
+| Student | Review the proposed scope decisions in DEVIATIONS.md. Confirm the lecturer entry privately and flag any change to the planned deadline. | Initially D1, 27 Nov | Follow-up open; Phase 1 authorised on D2 |
+| Student | Establish access to custodians, GRC leaders and residents of both halls. Confirm the expansion of GRC and any local permission required before contact or collection. | D2, 28 Nov | Open |
+| Student | Use fieldwork/README.md and the printed kit to seek voluntary, anonymous input across both halls (target at least eight participants). Check priority, overlap, retention, accessibility, deadlines, channels and overrides. Use codes and put raw notes in data/private/. | D3–D7, 29 Nov–3 Dec | Kit ready on D2; collection pending |
+| Student | Request dated, aggregate stock, applications, first-year placements, occupied beds released by finalists and no-shows, ideally for three academic years. Record source role, hall, period and permission to use each series. Supply the programme exit rules. | D3–D7 | Awaiting fieldwork |
+| Student | Obtain full sources for any concept-note literature claims to retain, or agree to drop them. | By D10, 6 Dec | Public MUST and Makerere pages verified 7 Dec; unsourced concept-note claims remain TO-VERIFY and are not cited in the report |
+| Student | Invite hall custodians to operate the frozen prototype. GRC and resident participants may comment on a demonstration. Record participant roles and keep observer feedback separate from custodian SUS scores. | Arrange by D7, session D9 (5 Dec) | Open |
+| Student | If pursuing database integration, check the live server locally with mariadb -e 'SELECT VERSION(), @@version_comment' and run bash scripts/mysql_smoke.sh against a disposable test database as described in README.md. Share sanitised output only. | By D8, 4 Dec | Live server unverified |
+| Student | Obtain CITT's position on IP and written permission for any real figures intended for release. | Before any release | Open |
+| Student | Authorise Phase 2. | D2 | Completed 28 Nov |
+| Student | Supply de-identified interview/observation summaries with source code, date and hall, survey response counts with denominators, and permitted aggregate figures with period and basis. Include any unavailable sources or conflicting accounts. | D3–D7; first tranche when available | Needed for requirements v1 |
+| Student | Try the synthetic register and confirm any field-driven changes. Phase 4 testing authorised on D5. | D5–D6 | Prototype ready; v1 evidence pending |
+| Student | Review results/p4/REPORT.md, supply available anonymised fieldwork and authorise Phase 5 when ready. | D6–D8 | Phase 5 authorised on D6; fieldwork pending |
+| Student | Record the D8 frozen version. On D9 use fieldwork/usability/housing-session.pdf with consenting custodians. Return anonymised answers, actual date, role counts and version using fieldwork/usability/README.md. | D9, 5 Dec | Custodian feedback unavailable this week, confirmed D11. No custodian SUS data. |
+| Student | Obtain applicants and placements by sponsorship and access needs, departures from the usual order and general reasons. Request blank copies of the application form, register and tenancy agreement. Note unavailable records. | D7, 3 Dec | Revised figures sheets ready |
+| Student | Confirm the lecturer line in report/TITLE_BLOCK.md and remove `[confirm]`. | D12 | Open |
+| Student | Read report/HallMatch_Report.docx once for voice and factual agreement; decide whether appendices travel in the same file (the brief is silent). Then submit via LMS and send the required email backup. | Internal D12, Tue 8 Dec; exam cutoff D13, Wed 9 Dec before 18:00 | Package ready; submission pending |
+| Student | If time allows, run `bash scripts/mysql_smoke.sh` against a disposable database and paste the sanitised output. | Before submission if possible | Open; not required for the report's claims |
+| Student | Ask custodians and finance which event triggers the fee, how often it recurs, and how exemptions, cancellations and reversals work. Ask ICT which approved student directory, account identifier and finance posting interface are available for testing. Return the rules and interface description without credentials or student records. | Before any university integration | Open |

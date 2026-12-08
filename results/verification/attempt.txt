@@ -1,0 +1,1 @@
+Initial sandboxed TestClient suite stalled before first result and was interrupted. Completed rerun with local socket access is in suite.txt and reproduced in run.txt.

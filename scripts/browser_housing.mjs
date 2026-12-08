@@ -1,0 +1,31 @@
+import assert from "node:assert/strict";
+import {withBrowser} from "./browser_session.mjs";
+
+await withBrowser(async ({command,evaluate,until})=>{
+  await command("Page.navigate",{url:process.argv[2]+"/"});
+  await until("document.querySelector('#create-stock input')");
+  assert.equal(await evaluate("document.querySelector('#desk').hidden"),true);
+  assert.equal(await evaluate("fetch('/api/housing').then(r=>r.status)"),401);
+  await evaluate(`const byId=id=>document.getElementById(id);window.confirm=()=>true;
+    byId("staff-key").value=${JSON.stringify(process.env.HALLMATCH_OPERATOR_KEY)};
+    byId("login").requestSubmit();`);
+  await until("!byId('desk').hidden");
+  await evaluate("byId('new-intake').open=true;byId('create').elements.cycle.value='browser-test';byId('create').requestSubmit()");
+  await until("!byId('desk-data').hidden");
+  await evaluate("byId('entry').open=true;byId('application').elements.id.value='SYN-002';byId('directory').click()");
+  await until("byId('directory-result').textContent.includes('Matched')");
+  await evaluate("byId('application').elements.source.value='email';byId('application').requestSubmit()");
+  await until("byId('roster').textContent.includes('Proposed')");
+  await evaluate("byId('publish').click()");
+  await until("byId('stage').textContent==='Offers published'");
+  assert.equal(await evaluate("byId('fees').rows.length"),0);
+  await evaluate("byId('roster').querySelector('button').click();byId('reason').value='Synthetic residence confirmed';byId('action-form').requestSubmit()");
+  await until("byId('fees').rows.length===1");
+  await evaluate("document.querySelector('[data-panel=fees]').click()");
+  assert.match(await evaluate("byId('fees').textContent"),/350,000/);
+  await command("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:true});
+  assert.equal(await evaluate("document.documentElement.scrollWidth<=innerWidth"),true);
+  await evaluate("byId('logout').click()");
+  await until("document.querySelector('#signin') && !document.querySelector('#signin').hidden");
+  console.log("PASS: custodian sign-in, email-sourced record, directory lookup, proposed placement, finalisation, registered residence, UGX 350,000 demo fee, mobile view and sign-out.");
+});

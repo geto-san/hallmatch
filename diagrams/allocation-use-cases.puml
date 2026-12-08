@@ -1,0 +1,27 @@
+@startuml
+title HallMatch | Allocation of hall beds
+left to right direction
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam actorStyle awesome
+actor "Allocation operator" as operator
+actor "Decision reviewer" as reviewer
+actor "Override authoriser" as authoriser
+rectangle "HallMatch decision support" {
+  usecase "Import a cycle's\napplicant list" as upload
+  usecase "Configure usable beds\nand cycle rules" as configure
+  usecase "Run allocation" as allocate
+  usecase "Resolve expired offers\nand backfill vacancies" as backfill
+  usecase "Inspect outcomes\nand their reasons" as audit
+  usecase "Apply a reasoned\nmanual override" as change
+  usecase "Record the change\nin the audit history" as record
+}
+operator -- upload
+operator -- configure
+operator -- allocate
+operator -- backfill
+reviewer -- audit
+authoriser -- change
+change ..> record : <<include>>
+@enduml

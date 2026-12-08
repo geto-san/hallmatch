@@ -1,0 +1,24 @@
+@startgantt
+skinparam backgroundColor white
+title HallMatch | Working calendar, 26 November to 9 December 2026
+Project starts 2026-11-26
+printscale daily
+-- Planning and delivery --
+[Intake] starts 2026-11-26 and ends 2026-11-27
+[Field kit and project plan] starts 2026-11-27 and ends 2026-11-28
+[Requirements and design] starts 2026-11-28 and ends 2026-12-03
+[Iteration 1 - upload to audit] starts 2026-11-28 and ends 2026-11-30
+[Iteration 2 - refine and verify] starts 2026-12-01 and ends 2026-12-04
+[Feature freeze] happens 2026-12-04
+[Testing and metrics] starts 2026-12-02 and ends 2026-12-05
+[Protocol and evaluation] starts 2026-12-04 and ends 2026-12-06
+[Report from evidence] starts 2026-12-06 and ends 2026-12-07
+[Demo and viva] starts 2026-12-07 and ends 2026-12-08
+[Reproduction and submission QA] starts 2026-12-07 and ends 2026-12-08
+[Internal submission] happens 2026-12-08
+[Exam deadline before 18:00] happens 2026-12-09
+-- Student fieldwork --
+[Arrange local access] starts 2026-11-28 and ends 2026-11-28
+[Collect accounts and aggregates] starts 2026-11-29 and ends 2026-12-03
+[Usability session] happens 2026-12-05
+@endgantt

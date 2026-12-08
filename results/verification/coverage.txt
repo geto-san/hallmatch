@@ -1,0 +1,10 @@
+Name                        Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------------------------
+src/hallmatch/__init__.py       0      0      0      0   100%
+src/hallmatch/__main__.py      14      4      2      1    69%   18-20, 25
+src/hallmatch/engine.py       125      3     54      3    97%   48, 53, 143
+src/hallmatch/imports.py       31      0     12      0   100%
+src/hallmatch/store.py         33      2      6      2    90%   54, 90
+src/hallmatch/web.py           90      5     14      2    93%   46, 56, 111-112, 119
+-----------------------------------------------------------------------
+TOTAL                         293     14     88      8    94%

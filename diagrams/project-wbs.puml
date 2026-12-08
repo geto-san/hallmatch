@@ -1,0 +1,22 @@
+@startwbs
+skinparam backgroundColor white
+title HallMatch | Work breakdown
+* HallMatch
+** Plan and specify
+*** Intake and scope (P0)
+*** Task 1 plan and field kit (P1)
+*** Field records and requirements (P2)
+*** Use Case, Class and model (P2)
+** Build and verify
+*** Upload, allocate and audit (P3)
+*** Capacity, override and verification (P3)
+*** Functional and performance evidence (P4)
+** Evaluate
+*** Protocol and baseline comparisons (P5)
+*** Usability session and findings (P5)
+** Present and submit
+*** Evaluation and Word report (P6)
+*** Demo, talk and viva (P7)
+*** Reproduction and handover (P8)
+*** Release preparation if cleared (P8)
+@endwbs

@@ -1,0 +1,29 @@
+# Scope decisions at intake
+
+No new demotion approved or implemented in P0. These differences between the concept note and the phase plan require explicit handling.
+
+| Item | Reason and effect | Decision |
+|---|---|---|
+| Cover wording | The concept cover describes a different programme and contributors. Use the student's private title block in the report. | Requested in P0 |
+| OBJ1 historical validation | Three years of official aggregates may be unavailable. If so, document years obtained and use clearly labelled synthetic sensitivity runs. Historical validation would remain partial. | Pending evidence and student approval of any reduction |
+| OBJ2 proof and mechanism | Interchangeability could make trading redundant. Tier 1 would retain entitled occupants and assign vacancies. Tier 2 would check properties. A sketch in place of a formal proof would narrow the guarantee. | Conditional on field rules and approval of any demotion |
+| OBJ3–4 workload and comparator | Large intake figures have no confirmed link to hall applications. Treat them as stress inputs and the multi-channel comparator as a sensitivity model. Claims would concern simulated mechanisms. | Prescribed in PHASES.md, field calibration open |
+| OBJ5 usability | The phase plan includes residents and GRC leaders. If officials are unavailable, their views on usability and auditability would remain unknown. | Confirm participant substitution before treating it as a change to OBJ5 |
+| Handover and release | The course timetable supports a local prototype. External deployment, public release and licensing depend on permissions and feasibility. Keep handover local unless authorised. | Existing project constraint, no release authorised |
+| Ethics | The concept anticipated seeking formal clearance. None has been sought. Use anonymous voluntary feedback and aggregate counts only, subject to local permission. | Record actual protocol and limitations in later methods |
+
+**D5 sequencing decision (1 December).** Student approved Phase 3 for the synthetic prototype before the field-dependent v1 revision. The D4 end-to-end checkpoint had passed. The build reached it on D5 using v0 and an explicit example policy. Reconcile v1 when anonymised field evidence arrives. The D8 freeze remains planned.
+
+**D7 field update, authorised by student on 3 December.** The exam brief fixes D13 before 18:00 as the deadline. D12 is internal submission and final QA moves forward. Apply the established cut order if needed. No scope item has been cut. The concept-note order and the MUST housing-page order are competing field hypotheses. Existing synthetic results concern the former. Field instruments now request category counts, departures from usual order and blank documents.
+
+Proposed instruction-file changes for the student: in AGENTS.md replace the deadline bullet with “Internal submission Tue 8 Dec (D12). Exam deadline Wed 9 Dec (D13) before 18:00. No buffer day.” In PHASES.md end the working calendar at D13, schedule P8 final QA for D11–D12 and replace the D14 buffer sentence with the confirmed D13 cutoff.
+
+**D7 implementation scope authorised by student.** Expand the prototype before the D8 freeze to cover student applications, private offer responses, occupancy management and sequential intakes. Keep the synthetic scenario register and its historical evaluation. The operational intake uses the existing example priority hypothesis; the effect of verified hall rules remains open. Use the expanded housing-session instrument for the planned D9 session and record the actual version and tasks.
+
+**D7 custodian scope.** The student requested one hall per custodian. Each deployed desk now operates only on its assigned hall and has an independent intake calendar. The two-hall synthetic scenario register remains available for the study. The prototype landing page now presents operational counts before administrative controls.
+
+**D7 custodian-only revision authorised by the student.** The custodian records requests received manually or by email. Student self-service and receipt-based decisions are retired. The allocator proposes placements on entry. Registering actual residence records a housing charge. UGX 350,000 is a student-supplied example. Charging once per continuous stay is a prototype assumption awaiting finance confirmation. Directory lookup and finance delivery currently use synthetic records. For OBJ5, custodians perform operational tasks and other stakeholders can comment on a demonstration. Record actual participation at the gate.
+
+**D11 documentary-evidence substitution (student-approved 8 December).** Custodian feedback was confirmed unavailable this week. Public MUST and Makerere University housing documents were added as documentary evidence for context and as a second policy hypothesis. The two-hall allocation evaluation remains SYNTHETIC; no hall-level dataset was located and no institutional figures were split by campus or hall. Effect: OBJ1 historical validation remains partial and OBJ5 custodian usability is not met. Documentary review is recorded as elicitation and yields no interviews, observed performance or SUS scores.
+
+**D12 report assembly assumptions.** The report is built with python-docx because pandoc is absent, then converted to PDF with LibreOffice for a layout preview. Word count excludes the title block, headings, figure and table captions, references and appendices; the body is also within 3,000 words on the harshest reading that includes the title block, captions and headings (2,997, body prose 2,804), but the brief does not say whether appendix prose counts, so the student decides whether appendices travel in the same file. The prototype and screenshots were exercised with Playwright Chromium because `google-chrome-stable` is absent here; the registered browser journeys remain the recorded D7 runs. MariaDB stays unverified and is not claimed.

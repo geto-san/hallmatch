@@ -1,0 +1,10 @@
+{
+  "label": "SYNTHETIC",
+  "policy": "example-priority-v1",
+  "cycle": "demo-01",
+  "seed": 17,
+  "capacity": {
+    "gents": {"rooms": 1, "beds_per_room": 2},
+    "ladies": {"rooms": 1, "beds_per_room": 2}
+  }
+}

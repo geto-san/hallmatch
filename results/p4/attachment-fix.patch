@@ -1,0 +1,30 @@
+--- a/src/hallmatch/engine.py
++++ b/src/hallmatch/engine.py
+@@ -28,6 +28,7 @@
+ class Applicant(InputModel):
+     id: SyntheticID
+     hall: Hall
++    attachment_hall: Hall | None = None
+     categories: list[Literal["government", "disability", "private"]]
+     channel: Literal["custodian", "guild", "dean", "other", "unknown"]
+     retained_bed: BedID | None = None
+--- a/src/hallmatch/imports.py
++++ b/src/hallmatch/imports.py
+@@ -11,7 +11,8 @@
+         io.StringIO(text.removeprefix("\ufeff"), newline=""), strict=True
+     )
+     try:
+-        if sorted(reader.fieldnames or []) != sorted(COLUMNS):
++        headers = sorted(reader.fieldnames or [])
++        if headers not in (sorted(COLUMNS), sorted((*COLUMNS, "attachment_hall"))):
+             raise ValueError(f"Use the CSV header {','.join(COLUMNS)}.")
+         applicants = []
+         for row in reader:
+@@ -26,6 +27,7 @@
+                 values["categories"].split("+") if values["categories"] else []
+             )
+             values["retained_bed"] = values["retained_bed"] or None
++            values["attachment_hall"] = values.get("attachment_hall") or None
+             try:
+                 applicants.append(Applicant.model_validate(values))
+             except ValueError as exc:

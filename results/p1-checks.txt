@@ -1,0 +1,86 @@
+Phase 1 document checks. Run from project root with Bash. Seed inapplicable. Checkout and source hashes follow. PDF build timestamps may differ.
+
+$ date --iso-8601=seconds
+2026-11-28T13:05:19+03:00
+[exit 0]
+
+$ git rev-parse HEAD
+8f5d282c73ff523611e47b243684e75c079267de
+[exit 0]
+
+$ find src -type f -exec sha256sum {} +
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  src/.gitkeep
+[exit 0]
+
+$ env -u DISPLAY plantuml -tsvg diagrams/project-gantt.puml diagrams/project-wbs.puml
+[exit 0]
+
+$ mkdir -p /tmp/hallmatch-p1-print
+[exit 0]
+
+$ pdflatex -no-shell-escape -interaction=batchmode -halt-on-error -output-directory=/tmp/hallmatch-p1-print fieldwork/resident-survey.tex
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+entering extended mode
+[exit 0]
+
+$ cp /tmp/hallmatch-p1-print/resident-survey.pdf fieldwork/resident-survey.pdf
+[exit 0]
+
+$ pdfinfo fieldwork/resident-survey.pdf | rg 'Pages:|Page size:'
+Pages:           1
+Page size:       595.276 x 841.89 pts (A4)
+[exit 0]
+
+$ pdftotext -layout fieldwork/resident-survey.pdf - | awk 'BEGIN {RS="\f"; FS="\n"} NF>1 {print $1}'
+Applying for a hall bed
+[exit 0]
+
+$ pdflatex -no-shell-escape -interaction=batchmode -halt-on-error -output-directory=/tmp/hallmatch-p1-print fieldwork/interviewer-pack.tex
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+entering extended mode
+[exit 0]
+
+$ cp /tmp/hallmatch-p1-print/interviewer-pack.pdf fieldwork/interviewer-pack.pdf
+[exit 0]
+
+$ pdfinfo fieldwork/interviewer-pack.pdf | rg 'Pages:|Page size:'
+Pages:           6
+Page size:       595.276 x 841.89 pts (A4)
+[exit 0]
+
+$ pdftotext -layout fieldwork/interviewer-pack.pdf - | awk 'BEGIN {RS="\f"; FS="\n"} NF>1 {print $1}'
+Fieldwork and consent
+Custodian interview
+GRC leader interview
+Resident interview
+Hall figures
+Observation log
+[exit 0]
+
+$ head -n 1 fieldwork/survey-entry.csv
+participant_code,consent,hall,requested,first_route,outcome,rule_explanation,review_route_known,information_priority
+[exit 0]
+
+$ wc -l fieldwork/survey-entry.csv
+1 fieldwork/survey-entry.csv
+[exit 0]
+
+$ git check-ignore data/private/survey-responses.csv
+data/private/survey-responses.csv
+[exit 0]
+
+$ sha256sum fieldwork/*.tex fieldwork/*.pdf fieldwork/*.csv fieldwork/*.md diagrams/*.puml diagrams/*.svg requirements/v0.md 01_project_plan.md
+6b4a65b01350aa0af4dd4746e344059ac490cb0f3dda4ff4229841d449a0b1b3  fieldwork/interviewer-pack.tex
+7fb0f466e0804369b78396ac3c9e551d8143732d7579d68b067bdcc40d0a419a  fieldwork/resident-survey.tex
+4bf23818f453e8b622e0c98866e9ca5fb3c2126e0fbb1be01b865e25a9d9e65e  fieldwork/interviewer-pack.pdf
+3013faef0e33ca63e84eb45c2730fca4d83ed84dab77255ab1cebfac13996214  fieldwork/resident-survey.pdf
+d52cd6fa331ff3a38c667d0c7601886e086f8c65ee0c5c01c58773aef26b0a48  fieldwork/survey-entry.csv
+b001bf8f0716c9e8b43b14efc651ad7167064fc1ad735078d942afc0db92d4a6  fieldwork/README.md
+a2e844f9eb3a770e137ed1a46d8e7f9cfddc8a822f580c6a815c372a07055194  fieldwork/codebook.md
+f710fac6655a9dea710437f72c8ed5f899ad3c2881baa08dc37ea2544b380b3d  diagrams/project-gantt.puml
+3b55340ff203ff78cccdb80eb9ceede13d6be3126a85cc6e2ca7854e48940a87  diagrams/project-wbs.puml
+a899776f9e8124a8cd79a64f867985b63f7c8cf5086497170d475871190a2142  diagrams/project-gantt.svg
+de97001108810a4540f982f363f7b38e185ecf728b3c5bc7488404926bfd1457  diagrams/project-wbs.svg
+2211c7759457c68d895f69d875135d0dedae23e5fa3c5537073c326e84fd5035  requirements/v0.md
+1633eec02556d8738c9dabb4374c0cce1fb2b12fe7f1d14e77516a16666a1714  01_project_plan.md
+[exit 0]

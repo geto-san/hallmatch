@@ -1,0 +1,15 @@
+| ID | Artefact and caption | Path | Command, seed, version and kind |
+|---|---|---|---|
+| E-1 | Figures 1–2, "Planned project calendar" and "Work breakdown structure" | diagrams/project-gantt.svg; diagrams/project-wbs.svg | cmd: rsvg-convert -z 2 -o report/figures/project-gantt.png diagrams/project-gantt.svg (same for WBS); seed: none; version: 8428826e (manifest); DOCUMENT |
+| E-2 | Table 2 and Appendix A, "Requirements baseline" | requirements/v0.md; requirements/phase2.md | cmd: none, document review; seed: none; version: 8428826e; DOCUMENT |
+| E-3 | Section 2.1 and 2.3, public housing evidence | requirements/public-housing-evidence.md | cmd: document review; links accessed 7 December 2026; seed: none; DOCUMENT |
+| E-4 | Figures 3–4, "Use case diagram" and "Class diagram" | diagrams/allocation-use-cases.svg; diagrams/allocation-classes.svg; design/allocation-model.md | cmd: rsvg-convert -z 2 (as E-1); seed: none; version: 8428826e; DOCUMENT |
+| E-5 | Table 3 and Appendix B, "Executed test register" | results/p4/REPORT.md; results/submission/tests.txt | cmd: .venv/bin/pytest -q; seed 17; version: 8428826e, suite hash 96cb7c6f; SYNTHETIC |
+| E-6 | Table 4, coverage and complexity | results/p4/coverage.json; results/p4/complexity.json | cmd: coverage run --branch --source=src/hallmatch -m pytest; radon cc src/hallmatch -j; seed 17; version: 8428826e; SYNTHETIC |
+| E-7 | Table 4, "Stress timing" | results/p4/browser-trials.json | cmd: .venv/bin/python scripts/benchmark_phase4.py; seeds 41–43; version: 8428826e (historical build); SYNTHETIC |
+| E-8 | Section 5, verification and bounded model check | results/verification/REVIEW.md; results/verification/run.txt; model.txt | cmd: bash results/verification/verify.sh; seed 17; version: results/p4/src.sha256; SYNTHETIC |
+| E-9 | Table 5 and Figure 8, "Central comparative contrasts" | results/p5/local/contrasts.csv; results/p5/cycles.csv | cmd: .venv/bin/python scripts/phase5_simulation.py && .venv/bin/python scripts/check_phase5.py; seeds 501–520; file hash 7c498be1; SYNTHETIC |
+| E-10 | Section 4, custodian desk, registration and fee handoff | results/custodian/REVIEW.md; browser.txt; tests.txt | cmd: .venv/bin/pytest -q; node scripts/browser_smoke.mjs; seed 17; version: 8428826e; SYNTHETIC |
+| E-11 | Section 4, hall isolation and mobile layout | results/hall-desk/REVIEW.md | cmd: .venv/bin/python scripts/benchmark_phase4.py --housing-workflow; seed 17; version: 8428826e; SYNTHETIC |
+| E-12 | Figures 5–7, "Custodian desk after a proposed placement", "Mobile layout", "Scenario register" | demo/screenshots/03-proposed-placement.png; 06-mobile-desk.png; 07-scenario-register.png | cmd: .venv/bin/python scripts/capture_demo.py http://127.0.0.1:8878 and scripts/capture_register.py; disposable SQLite; 8 December 2026; SYNTHETIC |
+| E-13 | Table 1 and Section 6.3, plan, field status and challenges | PROJECT_STATE.md; HUMAN_TASKS.md; DEVIATIONS.md | cmd: document review; seed: none; version: 8428826e; FIELD: none collected |

@@ -1,0 +1,1 @@
+PASS: custodian sign-in, email-sourced record, directory lookup, proposed placement, finalisation, registered residence, UGX 350,000 demo fee, mobile view and sign-out.

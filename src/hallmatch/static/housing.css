@@ -1,0 +1,37 @@
+:root{font:16px/1.5 "Source Sans 3",system-ui,sans-serif;color:#142f3d;background:#f6f8f9;--navy:#163a50;--teal:#026f65;--line:#b5c8cd}
+*{box-sizing:border-box}body{margin:0}.shell{width:min(94%,65rem);margin:auto}header{background:var(--navy);color:white}.top{display:flex;align-items:center;gap:1.25rem;padding:1.1rem 0}.brand{font:bold 1.8rem Georgia,serif;color:inherit;text-decoration:none}.top small{margin-left:auto}nav{background:white;border-bottom:1px solid var(--line)}nav .shell,.toolbar,.pair,.bar{display:flex;align-items:end;flex-wrap:wrap;gap:1rem}nav a{padding:.7rem 0;text-decoration:none;border-bottom:3px solid transparent}nav a[aria-current=page]{border-color:var(--teal);font-weight:700}a,summary{color:var(--teal)}main{padding:1rem 0 5rem}main>section{max-width:49rem}main>#desk{max-width:none}h1,h2,h3{line-height:1.18}h1{font:600 clamp(2.2rem,5vw,3.7rem)/1.1 Georgia,serif;letter-spacing:-.04em;margin:1.4rem 0 .6rem}h2{font-family:Georgia,serif;margin:1.7rem 0 .7rem}p{max-width:72ch}form,.paper{padding:clamp(1rem,3vw,1.75rem);background:white;border:1px solid var(--line);margin:1rem 0}.paper{border-left:5px solid var(--teal)}.paper h2{margin-top:0}input,select,button{font:inherit}.pair>label,.toolbar>label{flex:1;min-width:min(12rem,100%)}label{display:block;font-weight:600;margin:.5rem 0}input,select{width:100%;padding:.58rem;border:1px solid #7d969e;border-radius:4px;background:white;color:inherit}.tick input{width:auto;margin-right:.5rem}.tick{margin:1rem 0}button{background:var(--teal);border:1px solid var(--teal);color:white;padding:.6rem 1rem;border-radius:4px;cursor:pointer;font-weight:650}button:disabled{opacity:.5;cursor:default}.secondary{background:white;color:var(--teal)}:focus-visible{outline:3px solid #b07516;outline-offset:2px}.bar{justify-content:space-between;align-items:center}.bar strong,.bed small{color:var(--teal)}fieldset{border:0;border-top:1px solid var(--line);margin:1rem 0;padding:.5rem 0}legend{font-weight:bold;padding-right:.6rem}details{margin:1rem 0}summary{cursor:pointer;font-weight:650}.toolbar{align-items:center}.hall-summary,.beds{display:flex;flex-wrap:wrap;gap:.75rem;margin:1rem 0}.hall-summary article,.bed{border-left:4px solid #5b8994;background:#e5eff1;padding:.7rem 1rem}.hall-summary article{flex:1;min-width:13rem}.hall-summary h3{margin:0}.bed{min-width:8rem}.bed small{display:block}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;background:white}th,td{padding:.65rem;text-align:left;border-bottom:1px solid var(--line)}th{background:#dfebee}td button{padding:.25rem .65rem}#notice:not(:empty){background:#e4efeb;border-left:4px solid var(--teal);padding:.65rem 1rem}#history{max-height:22rem;overflow:auto}output{font-family:monospace;overflow-wrap:anywhere}[hidden]{display:none!important}@media(max-width:36rem){nav .shell{gap:.7rem}nav a{font-size:.87rem}.top{gap:.6rem}.top small{font-size:.7rem}th,td{padding:.35rem}.bar{display:block}}
+
+/* The hall header and desk use the same blue, gold and green throughout. */
+:root{--navy:#163768;--teal:#174d80;--line:#ced8e2;color:#1d3045;background:#f5f7fa;font-family:"Source Sans 3",system-ui,sans-serif}
+.shell{width:min(92%,68rem)}
+header{border-top:4px solid #e4b63e;background:var(--navy)}
+.top{padding:1rem 0}.brand{font:700 1.4rem/1.2 system-ui,sans-serif;letter-spacing:-.04em}
+#hall-name{border-left:1px solid #8499b3;padding-left:1.25rem}.top small{color:#e2eaf5}
+nav a{padding:.85rem 0}nav a[aria-current=page]{color:var(--navy);border-color:#248052}
+nav .shell{gap:1.6rem}
+.page-heading,.workhead{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+h1,h2,h3{font-family:inherit;color:var(--navy)}
+h1{font:650 clamp(1.9rem,4vw,2.55rem)/1.12 system-ui,sans-serif;margin:1rem 0 1.3rem;letter-spacing:-.035em}
+h2{font-size:1.23rem}.access{position:relative}.access[open]{background:white;padding:1rem;border:1px solid var(--line)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-top:3px solid #1c4c79;background:white;border-radius:4px;padding:1.2rem 0;margin-bottom:1.3rem}
+.metrics article{padding:0 clamp(.75rem,2vw,1.75rem)}.metrics article+article{border-left:1px solid var(--line)}
+.metrics h2{font-weight:600;line-height:1.3;font-family:inherit;font-size:.98rem;margin:0;color:#324b62}
+.metrics strong{display:block;font-size:2.55rem;line-height:1.25;font-weight:650;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--navy)}
+.metrics article:first-child strong{color:#17613e}.metrics small{color:#536477}
+.toolbar{justify-content:flex-start}.toolbar>label{flex:0 1 18rem}.toolbar>button{margin-top:1.35rem}
+.bar{justify-content:flex-start;gap:1rem;margin:1.1rem 0}.bar>strong{border-radius:3px;background:#e0eee7;color:#215c41;padding:.22rem .6rem;font-size:.87rem}
+.desk-menu{display:flex;gap:1rem;border-bottom:1px solid var(--line)}
+.desk-menu button{font-weight:600;font-size:.96rem;line-height:1.4;font-family:inherit;background:transparent;color:#45586a;border:0;border-radius:0;border-bottom:3px solid transparent;padding:.65rem .1rem}
+.desk-menu button[aria-pressed=true]{color:var(--navy);border-color:var(--navy)}
+.workhead h2{margin:1.25rem 0}.workhead{margin:.45rem 0}
+#search{max-width:27rem;margin-bottom:1rem}#roster-empty{color:#526478}
+.start{margin:2rem 0 .8rem}.start h2{margin-bottom:.3rem}
+#new-intake>summary{display:list-item;width:fit-content;background:var(--navy);color:white;border-radius:4px;padding:.65rem 1rem}
+button:hover:enabled{filter:brightness(.94)}.bed,.paper{border-left-width:1px}
+@media(max-width:42rem){.metrics{grid-template-columns:repeat(2,1fr);row-gap:1rem}.metrics article:nth-child(3){border-left:0}.metrics strong{font-size:2rem}.shell{width:94%}.workhead{align-items:start;flex-wrap:wrap}.top{gap:.7rem}#hall-name{padding-left:.7rem}nav .shell{gap:1rem}}
+#intake-tools{margin:.5rem 0 1rem;align-items:end}
+#intake-tools>label{flex:0 1 16rem;min-width:0;margin:0}
+#intake-tools>button{margin:0}
+#stage{align-self:end;margin-bottom:.65rem;color:#215c41;font-size:.9rem}
+#search{display:block}
+@media(max-width:42rem){#intake-tools>label{flex:1 1 8rem}#intake-tools{gap:.5rem}#hall-name{font-size:.86rem}}

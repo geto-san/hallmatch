@@ -1,0 +1,58 @@
+Phase 3 · SYNTHETIC prototype verification
+Commands ran from the repository root. The fixtures are synthetic. Example seed 17, cycle demo-01, example-priority-v1. API tests use temporary SQLite databases. Generated tests use Hypothesis derandomize=True as configured in tests/test_engine.py. These are software checks. Comparative experiments and the stress benchmark belong to later phases.
+
+$ date --iso-8601=seconds
+$ sha256sum results/p3-src.sha256 tests/*.py data/synthetic/*.csv data/synthetic/*.json scripts/browser_smoke.mjs
+$ .venv/bin/ruff check src tests
+$ node --check src/hallmatch/static/app.js
+$ bash -n scripts/mysql_smoke.sh
+$ git check-ignore data/private/hallmatch-demo.sqlite3 .env
+2026-12-01T22:08:34+03:00
+f346976ec0b7a061aff4d62a247cdc1d9f583a68c4d576b931c81c72e2bd7ff6  results/p3-src.sha256
+0f92586dee3286fb22c2c9e247393b5d16529b22ec82bc761841634e30fdfe8d  tests/conftest.py
+d79b9d3e40f0b08851c5030aaee5dea07717244576bca3a54bfa2f01ff371907  tests/test_engine.py
+0d6b706881973811ca9af0f831e4dd9488c5c9387244560bc22d2d63cc53fec0  tests/test_web.py
+c97189d45f25771352874e4cf358838f843a2fb30db6f1d660c47ea4e2ceb1b7  data/synthetic/applicants.csv
+085808571fbbd74b8622027ec9a104e20c653cb98e45b206347ba3a0e0b67d26  data/synthetic/settings.json
+e2f6cc2d2a684402618094c1fde7d06370dcec0f857433428535a3628f939f6e  scripts/browser_smoke.mjs
+All checks passed!
+data/private/hallmatch-demo.sqlite3
+.env
+
+$ .venv/bin/pytest -q --hypothesis-show-statistics
+.......                                                                  [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /home/geto/Dev/Projects/academic/Software engineering industrial mini project II/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================ Hypothesis Statistics =============================
+tests/test_engine.py::test_independent_allocation_and_replay:
+
+  - during generate phase (0.49 seconds):
+    - Typical runtimes: ~ 0-10 ms, of which ~ 0-8 ms in data generation
+    - 80 passing, 0 failing, and 7 invalid test cases
+
+  - Stopped because settings.max_examples=80
+
+
+tests/test_engine.py::test_exhaustive_tiny_oracle:
+
+  - during generate phase (0.10 seconds):
+    - Typical runtimes: ~ 0-2 ms, of which ~ 0-2 ms in data generation
+    - 50 passing, 0 failing, and 3 invalid test cases
+
+  - Stopped because settings.max_examples=50
+
+
+7 passed, 1 warning in 1.26s
+[exit 0]
+$ .venv/bin/uvicorn --app-dir src hallmatch.web:app --host 127.0.0.1 --port 8876
+$ node scripts/browser_smoke.mjs /tmp/hallmatch-mobile-smoke.png
+Browser passed: CSV upload, changed hall capacity, seven decisions, reasoned override, persistent audit on reload, mobile width.
+SYNTHETIC · demo-01 · Gents’ 1 × 2 · Ladies’ 2 × 2 · example-priority-v1 · seed 17 · revision 1
+[exit 0]
+
+For a live MariaDB result: [PENDING RUN: bash scripts/mysql_smoke.sh]
+

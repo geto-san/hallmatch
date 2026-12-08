@@ -1,0 +1,99 @@
+{
+  "label": "SYNTHETIC",
+  "input_status": "STUDENT-SUPPLIED, UNVERIFIED capacity anchor",
+  "config": {
+    "halls": {
+      "gents": {
+        "rooms": {
+          "estimate": 66,
+          "precision": "approximate",
+          "status": "STUDENT-SUPPLIED, UNVERIFIED"
+        },
+        "beds_per_room": {
+          "value": 2,
+          "status": "STUDENT-SUPPLIED, UNVERIFIED"
+        }
+      },
+      "ladies": {
+        "rooms": {
+          "value": null,
+          "guessed_range": {
+            "min": 45,
+            "max": 50
+          },
+          "status": "STUDENT-SUPPLIED, UNVERIFIED"
+        },
+        "beds_per_room": {
+          "value": 4,
+          "status": "STUDENT-SUPPLIED, UNVERIFIED"
+        }
+      }
+    },
+    "annual_inputs": {
+      "intake": null,
+      "hall_applications": null,
+      "departing_finalists_with_beds": null,
+      "first_year_placements": null,
+      "no_show_rate": null
+    }
+  },
+  "capacity": {
+    "central": {
+      "gents": {
+        "rooms": 66,
+        "beds_per_room": 2,
+        "unavailable": []
+      },
+      "ladies": {
+        "rooms": 48,
+        "beds_per_room": 4,
+        "unavailable": []
+      }
+    },
+    "low": {
+      "gents": {
+        "rooms": 53,
+        "beds_per_room": 2,
+        "unavailable": []
+      },
+      "ladies": {
+        "rooms": 36,
+        "beds_per_room": 4,
+        "unavailable": []
+      }
+    },
+    "high": {
+      "gents": {
+        "rooms": 79,
+        "beds_per_room": 2,
+        "unavailable": []
+      },
+      "ladies": {
+        "rooms": 60,
+        "beds_per_room": 4,
+        "unavailable": []
+      }
+    },
+    "stress": {
+      "gents": {
+        "rooms": 66,
+        "beds_per_room": 2,
+        "unavailable": []
+      },
+      "ladies": {
+        "rooms": 48,
+        "beds_per_room": 4,
+        "unavailable": []
+      }
+    }
+  },
+  "command": "PYTHONPATH=src .venv/bin/python scripts/phase5_simulation.py",
+  "date": "2026-12-02T05:55:03.787165+00:00",
+  "seeds": [
+    501,
+    520
+  ],
+  "src_manifest": "d22ad6727220a5a7f886f0cc210715b133c64d2498b3983d18c32da236df1ece",
+  "protocol": "01526e5febda25f94ed5254dcdf65acca36957501b0ecc343059ef191cc4e870",
+  "driver": "d98cefedb86737d5715b3677fb2568aff7efb9b8173ffcb42d1aae2b60ae4f54"
+}

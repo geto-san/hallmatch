@@ -1,0 +1,13 @@
+# Direct tools for the agreed stack, pinned to the existing project environment.
+fastapi==0.165.0      # HTTP API, MIT
+uvicorn==0.54.0       # ASGI server, BSD-3-Clause
+SQLAlchemy==2.1.9     # Database access, MIT
+PyMySQL==1.2.4        # MariaDB/MySQL driver, MIT
+pytest==9.2.0         # Test runner, MIT
+hypothesis==6.170.17  # Property-based testing, MPL-2.0
+coverage==7.17.5      # Statement and branch coverage, Apache-2.0
+radon==6.0.1          # Complexity measurement, MIT
+ruff==0.17.6          # Linting, MIT
+python-docx==1.2.0    # Word report generation, MIT
+pydantic==2.14.4      # Typed engine input validation, MIT
+httpx==0.29.0         # FastAPI test client transport, BSD-3-Clause

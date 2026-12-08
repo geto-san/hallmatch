@@ -1,0 +1,1 @@
+Validated scenarios, reachable states summed over scenarios, checked transitions: 5888 12584 10584

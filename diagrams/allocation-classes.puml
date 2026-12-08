@@ -1,0 +1,68 @@
+@startuml
+title HallMatch | Domain model for one allocation decision
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+hide methods
+hide circle
+class Hall {
+  hallId
+}
+class Room {
+  roomId
+}
+class Bed {
+  bedId
+}
+class Student {
+  syntheticId
+  programme
+  entryYear
+}
+class Application {
+  requestedPool
+  priorityInputs
+  channel
+}
+class Cycle {
+  academicYear
+}
+class AllocationRun {
+  runId
+  round
+  seed
+  inputSnapshot
+}
+class PolicyVersion {
+  versionId
+  tierOrder
+  retentionRule
+  offerDeadlineRule
+}
+class Decision {
+  status
+  basis
+  channel
+  deadline [optional]
+}
+class AuditEvent {
+  eventId
+  changeReference [optional]
+  sequence
+  eventType
+  before / after
+  reason
+  actingRole
+}
+Hall "1" *-- "0..*" Room
+Room "1" *-- "0..*" Bed
+Student "0..*" --> "0..1" Hall : attachment
+Student "1" -- "0..*" Application
+Cycle "1" -- "0..*" Application
+Cycle "1" -- "0..*" AllocationRun
+AllocationRun "0..*" --> "1" PolicyVersion
+AllocationRun "1" -- "0..*" Decision
+Student "1" -- "0..*" Decision
+Decision "0..*" --> "0..1" Bed : assigned place
+Decision "1" -- "1..*" AuditEvent
+@enduml

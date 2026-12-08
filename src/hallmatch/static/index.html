@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HallMatch · Allocation register</title><link rel="stylesheet" href="/static/style.css"><script defer src="/static/app.js"></script></head>
+<body>
+<header><a class="brand" href="/">HallMatch</a><span>Kihumuro halls</span><a href="/" style="color:white">Custodian desk</a><details id="access"><summary>Access key</summary><label>Session key <input type="password" id="key" autocomplete="off"></label><button id="unlock">Use key</button></details></header>
+<main>
+<div class="mast"><div><p class="context">Synthetic workspace</p><h1>Allocation register</h1></div><a href="#audit">View decisions ↓</a></div>
+<form id="setup">
+<section><h2>Applicant intake</h2>
+<p>Use synthetic IDs for a single admission cycle.</p>
+<div class="file"><label for="csv">Applicant list <small>CSV</small></label><input type="file" id="csv" accept=".csv,text/csv"></div>
+<div class="actions"><button type="button" id="example">Load example</button><a href="/api/template" download>Download sample CSV</a></div>
+<p class="notice" id="intake" role="status">No list loaded.</p>
+<div class="pair"><label>Cycle <input required pattern="[A-Za-z0-9_\-]{1,32}" maxlength="32" id="cycle"></label><label>Tie seed <input required type="number" step="1" min="0" max="2147483647" id="seed"></label></div>
+</section>
+<section class="capacity"><h2>Room capacity</h2><p>Enter usable rooms and places per room for this scenario.</p>
+<table><thead><tr><th>Hall</th><th>Rooms</th><th>Beds / room</th></tr></thead><tbody id="stock"></tbody></table>
+<details><summary>Unavailable bed slots</summary><p>Enter bed IDs separated by commas, such as G001-02.</p><label>Gents’ <input id="gents-blocked"></label><label>Ladies’ <input id="ladies-blocked"></label></details>
+<p id="capacity-summary"></p></section>
+<div class="runbar"><p><strong>Example policy v1</strong><br>Keep retained beds. Offer vacancies by tier: government, disability, then private. Break ties using the seed.</p><button class="primary" id="run" disabled>Run allocation</button></div>
+</form>
+<p id="message" role="status" aria-live="polite"></p>
+<section id="audit"><h2>Decision register</h2><p id="summary">Run an allocation to see each decision and its reason.</p>
+<div id="report" hidden><p id="snapshot"></p><div class="scroll"><table><thead><tr><th>Applicant</th><th>Hall</th><th>Tier</th><th>Channel</th><th>Bed</th><th>Decision</th><th>Basis</th></tr></thead><tbody id="decisions"></tbody></table></div>
+<div class="actions"><button id="refresh">Reload run</button><a id="json" download="hallmatch-audit.json">Download audit JSON</a></div>
+<form id="change"><h3>Review an offer</h3><div class="pair"><label>Action<select id="action"><option value="override">Manual override</option><option value="forfeit">Confirm forfeiture and backfill</option></select></label><label>Current offer<select id="source" required></select></label><label id="replacement">Replacement<select id="target"></select></label></div>
+<label>Reason<input id="reason" maxlength="500" required placeholder="Explain this decision using synthetic details"></label><button id="apply">Record change</button><p id="change-message" role="status"></p></form>
+<h3>Change history</h3><ol id="events"></ol></div></section>
+</main></body></html>

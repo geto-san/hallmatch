@@ -1,0 +1,8 @@
+label,id,hall,categories,channel,retained_bed
+SYNTHETIC,SYN-001,gents,private,custodian,G001-01
+SYNTHETIC,SYN-002,gents,government,guild,
+SYNTHETIC,SYN-003,gents,disability,dean,
+SYNTHETIC,SYN-004,gents,private,custodian,
+SYNTHETIC,SYN-005,ladies,government+disability,custodian,
+SYNTHETIC,SYN-006,ladies,disability,unknown,
+SYNTHETIC,SYN-007,ladies,private,guild,

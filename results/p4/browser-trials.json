@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-01T19:15:02.494Z",
+  "label": "SYNTHETIC",
+  "browser": "Chrome/150.0.7871.100",
+  "cycle": "p4-stress",
+  "policy": "example-priority-v1",
+  "capacity": {
+    "gents": {
+      "rooms": 8,
+      "beds_per_room": 2,
+      "unavailable": [
+        "G008-02"
+      ]
+    },
+    "ladies": {
+      "rooms": 6,
+      "beds_per_room": 3,
+      "unavailable": [
+        "L006-03"
+      ]
+    }
+  },
+  "trials": [
+    {
+      "seed": 41,
+      "size": 30,
+      "sha256": "c5e7a29fbd5ef55e95246f242fcbff5eb3110d323501d09c71815b1784f0a136",
+      "pass": true,
+      "ms": 39.200000000186265,
+      "counts": {
+        "gents": {
+          "retained": 1,
+          "offered": 14,
+          "waiting": 0
+        },
+        "ladies": {
+          "retained": 1,
+          "offered": 14,
+          "waiting": 0
+        }
+      }
+    },
+    {
+      "seed": 41,
+      "size": 3000,
+      "sha256": "52b641dede74326dbe6a3c9df0fa605063370267beed43727425ce93dc788922",
+      "pass": true,
+      "ms": 668.4000000003725,
+      "counts": {
+        "gents": {
+          "retained": 1,
+          "offered": 14,
+          "waiting": 1485
+        },
+        "ladies": {
+          "retained": 1,
+          "offered": 16,
+          "waiting": 1483
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "size": 30,
+      "sha256": "c5e7a29fbd5ef55e95246f242fcbff5eb3110d323501d09c71815b1784f0a136",
+      "pass": true,
+      "ms": 50.90000000037253,
+      "counts": {
+        "gents": {
+          "retained": 1,
+          "offered": 14,
+          "waiting": 0
+        },
+        "ladies": {
+          "retained": 1,
+          "offered": 14,
+          "waiting": 0
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "size": 3000,
+      "sha256": "52b641dede74326dbe6a3c9df0fa605063370267beed43727425ce93dc788922",
+      "pass": true,
+      "ms": 606.0999999996275,
+      "counts": {
+        "gents": {
+          "retained": 1,
+          "offered": 14,
+          "waiting": 1485
+        },
+        "ladies": {
+          "retained": 1,
+          "offered": 16,
+          "waiting": 1483
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "size": 30,
+      "sha256": "c5e7a29fbd5ef55e95246f242fcbff5eb3110d323501d09c71815b1784f0a136",
+      "pass": true,
+      "ms": 40.60000000055879,
+      "counts": {
+        "gents": {
+          "retained": 1,
+          "offered": 14,
+          "waiting": 0
+        },
+        "ladies": {
+          "retained": 1,
+          "offered": 14,
+          "waiting": 0
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "size": 3000,
+      "sha256": "52b641dede74326dbe6a3c9df0fa605063370267beed43727425ce93dc788922",
+      "pass": true,
+      "ms": 691.2999999998137,
+      "counts": {
+        "gents": {
+          "retained": 1,
+          "offered": 14,
+          "waiting": 1485
+        },
+        "ladies": {
+          "retained": 1,
+          "offered": 16,
+          "waiting": 1483
+        }
+      }
+    }
+  ]
+}
